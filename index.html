@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Generator</title>
+</head>
+
+<body>
+
+    <h2>Password Generator</h2>
+
+    <label>Password Length:</label>
+    <input type="number" id="lengthInput"><br><br>
+
+    <label><input type="checkbox" id="alphaCheck" checked> Alphabets</label><br>
+    <label><input type="checkbox" id="numberCheck"> Numbers</label><br>
+    <label><input type="checkbox" id="symbolCheck"> Symbols</label><br><br>
+
+    <button onclick="generatePass()">Generate Password</button>
+
+    <p id="output"></p>
+
+
+<script>
+function generatePass() {
+
+    let length = parseInt(document.getElementById("lengthInput").value);
+
+    let useAlpha = document.getElementById("alphaCheck").checked;
+    let useNum = document.getElementById("numberCheck").checked;
+    let useSym = document.getElementById("symbolCheck").checked;
+
+    let alphabets = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let numbers = "0123456789";
+    let symbols = "!@#$%^&*()_+{}[]<>?/";
+
+    let finalChars = "";
+    let forcedChars = [];
+
+    if (useAlpha) {
+        finalChars += alphabets;
+        let r = Math.floor(Math.random() * alphabets.length);
+        forcedChars.push(alphabets[r]);
+    }
+
+    if (useNum) {
+        finalChars += numbers;
+        let r = Math.floor(Math.random() * numbers.length);
+        forcedChars.push(numbers[r]);
+    }
+
+    if (useSym) {
+        finalChars += symbols;
+        let r = Math.floor(Math.random() * symbols.length);
+        forcedChars.push(symbols[r]);
+    }
+
+    if (finalChars.length === 0) {
+        document.getElementById("output").innerText = "Select at least one option.";
+        return;
+    }
+
+    let remaining = length - forcedChars.length;
+    let password = forcedChars;
+
+    for (let i = 0; i < remaining; i++) {
+        let randomIndex = Math.floor(Math.random() * finalChars.length);
+        password.push(finalChars[randomIndex]);
+    }
+
+
+    password = password.sort(() => Math.random() - 0.5);
+
+    document.getElementById("output").innerText = password.join("");
+}
+</script>
+
+</body>
+</html>
